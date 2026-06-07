@@ -1,0 +1,214 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getCollection, render } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+
+export async function getStaticPaths() {
+    const posts: CollectionEntry<"blog">[] = await getCollection("blog");
+    return posts.map((post) => ({
+        params: { slug: post.id },
+        props: { post },
+    }));
+}
+
+type Props = {
+    post: CollectionEntry<"blog">;
+};
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Layout
+    title={`${post.data.title} | Blog`}
+    description={post.data.description ?? post.data.title}
+>
+    <main id="main" class="container">
+        <nav class="breadcrumb">
+            <a href="/blog" class="back-link">← Back to Blog</a>
+        </nav>
+
+        <article class="article">
+            <header class="article-header">
+                <time
+                    datetime={post.data.date.toISOString()}
+                    class="article-date"
+                >
+                    {
+                        post.data.date.toLocaleDateString("en-US", {
+                            year: "numeric",
+                            month: "long",
+                            day: "numeric",
+                        })
+                    }
+                </time>
+                <h1 class="article-title">{post.data.title}</h1>
+            </header>
+
+            <div class="article-content">
+                <Content />
+            </div>
+        </article>
+    </main>
+
+    <style>
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 64px 24px 96px;
+        }
+
+        .breadcrumb {
+            margin-bottom: 48px;
+            animation: fade-in 0.8s forwards;
+        }
+
+        .back-link {
+            color: var(--color-text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--color-text);
+        }
+
+        .article-header {
+            margin-bottom: 56px;
+            text-align: center;
+            opacity: 0;
+            animation: fade-up 0.8s 0.1s forwards;
+        }
+
+        .article-date {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            margin-bottom: 16px;
+            font-family: monospace;
+        }
+
+        .article-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            line-height: 1.4;
+            margin: 0;
+            letter-spacing: 0.02em;
+            color: var(--color-text);
+        }
+
+        .article-content {
+            line-height: 1.8;
+            font-size: 0.95rem;
+            opacity: 0;
+            animation: fade-up 0.8s 0.2s forwards;
+        }
+
+        .article-content :global(h2) {
+            font-size: 1.125rem;
+            margin-top: 3em;
+            margin-bottom: 1em;
+            font-weight: 600;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--color-border);
+            color: var(--color-text);
+        }
+
+        .article-content :global(h3) {
+            font-size: 1rem;
+            margin-top: 2.5em;
+            margin-bottom: 1em;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .article-content :global(p) {
+            margin-bottom: 1.75em;
+            color: var(--color-text);
+        }
+
+        .article-content :global(ul),
+        .article-content :global(ol) {
+            margin-bottom: 1.75em;
+            padding-left: 1.5em;
+            color: var(--color-text);
+        }
+
+        .article-content :global(li) {
+            margin-bottom: 0.5em;
+        }
+
+        .article-content :global(blockquote) {
+            border-left: 3px solid var(--color-border);
+            padding-left: 1em;
+            margin: 0 0 1.75em 0;
+            color: var(--color-text-muted);
+            font-style: italic;
+        }
+
+        .article-content :global(pre) {
+            padding: 1em;
+            border-radius: 4px;
+            overflow-x: auto;
+            margin-bottom: 1.75em;
+            border: 1px solid var(--color-border);
+            background: #111;
+            color: #eee;
+        }
+
+        .article-content :global(code) {
+            font-family: monospace;
+            font-size: 0.85em;
+        }
+
+        .article-content :global(p code) {
+            background: var(--color-subtle);
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+        }
+
+        .article-content :global(img) {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+            margin: 2em 0;
+            border: 1px solid var(--color-border);
+        }
+
+        .article-content :global(a) {
+            color: var(--color-text);
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            opacity: 0.8;
+        }
+
+        .article-content :global(a:hover) {
+            opacity: 1;
+        }
+
+        @keyframes fade-in {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fade-up {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 48px 20px 80px;
+            }
+            .article-title {
+                font-size: 1.25rem;
+            }
+        }
+    </style>
+</Layout>
