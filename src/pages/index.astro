@@ -5,12 +5,12 @@ import type { SiteData } from "../types/site";
 const typedSiteData = siteData as SiteData;
 ---
 
-<Layout title="ねれ | Portfolio" description="ねれのポートフォリオ">
+<Layout title="r2iz | Portfolio" description="r2iz | Portfolio">
     <main id="main" class="container">
         <header class="header">
             <div class="heading">
                 <p class="eyebrow">Portfolio</p>
-                <h1 class="name">ねれ / r2iz</h1>
+                <h1 class="name">r2iz</h1>
             </div>
         </header>
 
@@ -20,26 +20,22 @@ const typedSiteData = siteData as SiteData;
             </div>
             <div class="section-body">
                 <ul class="links">
-                    {
-                        typedSiteData.links.map((link) => (
-                            <li>
-                                <a
-                                    href={link.href}
-                                    target={
-                                        link.isExternal ? "_blank" : undefined
-                                    }
-                                    rel={
-                                        link.isExternal
-                                            ? "me noopener noreferrer"
-                                            : undefined
-                                    }
-                                >
-                                    <span class="link-text">{link.text}</span>
-                                    <span class="link-arrow">→</span>
-                                </a>
-                            </li>
-                        ))
-                    }
+                    {typedSiteData.links.map((link) => (
+                        <li>
+                            <a
+                                href={link.href}
+                                target={link.isExternal ? "_blank" : undefined}
+                                rel={
+                                    link.isExternal
+                                        ? "me noopener noreferrer"
+                                        : undefined
+                                }
+                            >
+                                <span class="link-text">{link.text}</span>
+                                <span class="link-arrow">→</span>
+                            </a>
+                        </li>
+                    ))}
                 </ul>
             </div>
         </section>
@@ -49,9 +45,7 @@ const typedSiteData = siteData as SiteData;
                 <h2>About</h2>
             </div>
             <div class="section-body">
-                <p>
-                    コンピューターのオタクのなり損ない。コンパイラやネットワーク技術に興味があります。電子音楽、電音部、音楽ゲーム、活字を読むこと、天音かなたさんが好きです。
-                </p>
+                <p>コンピューターのオタクのなり損ない。</p>
             </div>
         </section>
 
@@ -61,7 +55,9 @@ const typedSiteData = siteData as SiteData;
             </div>
             <div class="section-body">
                 <ul class="skills-list">
-                    {typedSiteData.skills.map((skill) => <li>{skill}</li>)}
+                    {typedSiteData.skills.map((skill) => (
+                        <li>{skill}</li>
+                    ))}
                 </ul>
             </div>
         </section>
@@ -72,26 +68,24 @@ const typedSiteData = siteData as SiteData;
             </div>
             <div class="section-body">
                 <ul class="projects-list">
-                    {
-                        typedSiteData.projects.map((project) => (
-                            <li>
-                                <a
-                                    href={project.link.href}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="project-card"
-                                >
-                                    <div class="project-header">
-                                        <h3>{project.title}</h3>
-                                        <span class="arrow">↗</span>
-                                    </div>
-                                    <p class="project-desc">
-                                        {project.description}
-                                    </p>
-                                </a>
-                            </li>
-                        ))
-                    }
+                    {typedSiteData.projects.map((project) => (
+                        <li>
+                            <a
+                                href={project.link.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="project-card"
+                            >
+                                <div class="project-header">
+                                    <h3>{project.title}</h3>
+                                    <span class="arrow">↗</span>
+                                </div>
+                                <p class="project-desc">
+                                    {project.description}
+                                </p>
+                            </a>
+                        </li>
+                    ))}
                 </ul>
             </div>
         </section>
@@ -102,14 +96,12 @@ const typedSiteData = siteData as SiteData;
             </div>
             <div class="section-body">
                 <ul class="experience-list">
-                    {
-                        typedSiteData.experience.map((exp) => (
-                            <li>
-                                <span class="exp-period">{exp.period}</span>
-                                <span class="exp-desc">{exp.description}</span>
-                            </li>
-                        ))
-                    }
+                    {typedSiteData.experience.map((exp) => (
+                        <li>
+                            <span class="exp-period">{exp.period}</span>
+                            <span class="exp-desc">{exp.description}</span>
+                        </li>
+                    ))}
                 </ul>
             </div>
         </section>

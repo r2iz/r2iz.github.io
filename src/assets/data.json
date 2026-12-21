@@ -51,8 +51,12 @@
   ],
   "experience": [
     {
+      "period": "2026-2027",
+      "description": "SecHack365 世界観駆動コース"
+    },
+    {
       "period": "2025-2026",
-      "description": "聖光祭技術部門長: 技術全体の統括"
+      "description": "聖光祭技術部門長"
     },
     {
       "period": "2025",
@@ -64,7 +68,7 @@
     },
     {
       "period": "2024-2025",
-      "description": "聖光祭技術副部門長: 食品販売システムの開発と運用"
+      "description": "聖光祭技術副部門長"
     },
     {
       "period": "2023",
